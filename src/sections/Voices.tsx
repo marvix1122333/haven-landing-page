@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import type { PointerEvent } from 'react'
 import type { Accent } from '../data/site'
 import { ratings, testimonials } from '../data/site'
 import { Counter } from '../components/ui/Counter'
@@ -23,6 +25,32 @@ function initials(name: string) {
 }
 
 export function Voices() {
+  const railRef = useRef<HTMLDivElement>(null)
+  const drag = useRef({ active: false, startX: 0, startLeft: 0 })
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') return
+    const rail = railRef.current
+    if (!rail) return
+    drag.current = { active: true, startX: event.clientX, startLeft: rail.scrollLeft }
+    rail.setPointerCapture(event.pointerId)
+  }
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current.active) return
+    const rail = railRef.current
+    if (!rail) return
+    rail.scrollLeft = drag.current.startLeft - (event.clientX - drag.current.startX)
+  }
+
+  const endDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (!drag.current.active) return
+    drag.current.active = false
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+  }
+
   return (
     <section id="voices" className="relative overflow-hidden bg-navy py-(--space-section) text-cream">
       <div className="film-grain pointer-events-none absolute inset-0" aria-hidden="true" />
@@ -32,14 +60,30 @@ export function Voices() {
         <Reveal>
           <p className="eyebrow w-full justify-center">Guest voices</p>
         </Reveal>
+      </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {/* Horizontal rail: the same behaviour as the Figma — cards run past both
+          edges, scroll and snap, and can be dragged with a mouse. */}
+      <Reveal delay={0.08} y={18}>
+        <div
+          ref={railRef}
+          role="region"
+          aria-label="Guest testimonials, horizontally scrollable"
+          tabIndex={0}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onDragStart={(event) => event.preventDefault()}
+          className="mt-12 flex cursor-grab snap-x snap-proximity scroll-px-(--container-gutter) gap-4 overflow-x-auto px-(--container-gutter) pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-gold/60 active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+        >
           {testimonials.map((testimonial, index) => (
             <Reveal
               as="figure"
               key={testimonial.name}
-              delay={index * 0.07}
-              className="relative overflow-hidden rounded-xl border border-line-navy bg-white/[0.025] p-6"
+              delay={index * 0.06}
+              amount={0.01}
+              className="relative w-[clamp(16.5rem,72vw,19rem)] shrink-0 snap-start overflow-hidden rounded-xl border border-line-navy bg-white/[0.025] p-6"
             >
               <QuoteIcon
                 aria-hidden="true"
@@ -69,10 +113,15 @@ export function Voices() {
               </figcaption>
             </Reveal>
           ))}
-        </div>
 
+          {/* Trailing space so the last card clears the right gutter. */}
+          <span aria-hidden="true" className="w-2 shrink-0 sm:w-4" />
+        </div>
+      </Reveal>
+
+      <div className="container-site relative">
         <Reveal delay={0.1}>
-          <ul className="mt-16 grid grid-cols-2 gap-y-10 border-t border-line-navy pt-10 md:grid-cols-4 md:divide-x md:divide-line-navy/60">
+          <ul className="mt-14 grid grid-cols-2 gap-y-10 border-t border-line-navy pt-10 md:grid-cols-4 md:divide-x md:divide-line-navy/60">
             {ratings.map((rating) => (
               <li key={rating.label} className="flex flex-col items-center px-4">
                 <div className="flex gap-1 text-gold" aria-hidden="true">

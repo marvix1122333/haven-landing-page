@@ -9,10 +9,10 @@
 
 @keyframes haven-drift {
   0% {
-    transform: scale(1.06) translate3d(0, 0, 0);
+    transform: scale(1.02) translate3d(0, 0, 0);
   }
   100% {
-    transform: scale(1.13) translate3d(-1.2%, -1.8%, 0);
+    transform: scale(1.075) translate3d(-1%, -1.4%, 0);
   }
 }
 
@@ -132,11 +132,156 @@
   animation-delay: 1.8s;
 }
 
+/* ---------------------------------------------------------------------------
+ * Hero window lights.
+ *
+ * The still already has its windows lit. A black wash masked to three groups
+ * of windows dims them in sequence (lights off), then lifts back to the
+ * photograph (lights on). Matching masks on the lake dim the reflections.
+ * Custom property controls how far each group goes.
+ * ------------------------------------------------------------------------- */
+@keyframes haven-dim-a {
+  0%,
+  14% {
+    opacity: 0;
+  }
+  21%,
+  33% {
+    opacity: var(--dim, 0.78);
+  }
+  41% {
+    opacity: calc(var(--dim, 0.78) * 0.18);
+  }
+  54%,
+  66% {
+    opacity: var(--dim, 0.78);
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes haven-dim-b {
+  0%,
+  10% {
+    opacity: calc(var(--dim, 0.78) * 0.15);
+  }
+  24%,
+  34% {
+    opacity: var(--dim, 0.78);
+  }
+  46% {
+    opacity: calc(var(--dim, 0.78) * 0.12);
+  }
+  58%,
+  72% {
+    opacity: calc(var(--dim, 0.78) * 0.85);
+  }
+  84%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes haven-dim-c {
+  0%,
+  20% {
+    opacity: var(--dim, 0.78);
+  }
+  32% {
+    opacity: calc(var(--dim, 0.78) * 0.15);
+  }
+  44%,
+  58% {
+    opacity: var(--dim, 0.78);
+  }
+  68% {
+    opacity: calc(var(--dim, 0.78) * 0.35);
+  }
+  80%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.haven-window-layer {
+  mask-size: cover;
+  mask-position: 58% center;
+  mask-repeat: no-repeat;
+  will-change: opacity;
+}
+
+@media (min-width: 1024px) {
+  .haven-window-layer {
+    mask-position: center;
+  }
+}
+
+.haven-lights-a {
+  animation: haven-dim-a 28s ease-in-out infinite;
+}
+
+.haven-lights-b {
+  animation: haven-dim-b 34s ease-in-out infinite;
+  animation-delay: -11s;
+}
+
+.haven-lights-c {
+  animation: haven-dim-c 39s ease-in-out infinite;
+  animation-delay: -19s;
+}
+
+.haven-reflection-layer {
+  --dim: 0.44;
+}
+
+/* The amenity strip is an infinite ticker. Two identical groups make the
+ * -50% loop seamless. */
+@keyframes haven-ticker {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.haven-ticker-track {
+  animation: haven-ticker 46s linear infinite;
+  width: max-content;
+}
+
+.haven-ticker:hover .haven-ticker-track,
+.haven-ticker:focus-within .haven-ticker-track {
+  animation-play-state: paused;
+}
+
 /* Fine film grain for hero and navy bands. */
 .film-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  opacity: 0.045;
+  opacity: 0.03;
   mix-blend-mode: overlay;
+}
+
+/* Map pin halo. */
+@keyframes haven-pin-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.8;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.1);
+    opacity: 0;
+  }
+}
+
+.haven-map-pin__halo {
+  transform: translate(-50%, -50%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -147,7 +292,25 @@
   .haven-scroll-cue,
   .haven-chip-float,
   .map-pulse,
-  .map-pulse-late {
+  .map-pulse-late,
+  .haven-map-pin__halo,
+  .haven-lights-a,
+  .haven-lights-b,
+  .haven-lights-c,
+  .haven-reflection-layer,
+  .haven-ticker-track {
     animation: none;
+  }
+
+  .haven-ticker-track {
+    transform: none;
+  }
+
+  .haven-ticker-copy {
+    display: none;
+  }
+
+  .haven-ticker {
+    overflow-x: auto;
   }
 }

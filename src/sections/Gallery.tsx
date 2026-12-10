@@ -17,7 +17,7 @@ const desktopColumns: { index: number; aspect: string }[][] = [
   ],
   [
     { index: 4, aspect: 'aspect-[3/4]' },
-    { index: 5, aspect: 'aspect-[4/3]' },
+    { index: 5, aspect: 'aspect-[5/7]' },
   ],
 ]
 
@@ -58,15 +58,10 @@ function GalleryTile({
       />
       <span className="absolute inset-0 bg-navy-deep/0 transition-colors duration-500 group-hover:bg-navy-deep/15" />
 
-      {item.shownCaption ? (
-        <span className="absolute inset-x-3 bottom-3 bg-[#2a241a]/70 px-3 py-2 text-center font-display text-[0.8rem] italic text-cream/95 backdrop-blur-sm sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-2.5 sm:text-[0.95rem]">
-          {item.caption}
-        </span>
-      ) : (
-        <span className="absolute inset-x-5 bottom-5 translate-y-2 text-[0.58rem] uppercase tracking-[0.2em] text-cream/0 transition-all duration-500 group-hover:translate-y-0 group-hover:text-cream/85">
-          View
-        </span>
-      )}
+      {/* Caption is a hover label, never a permanent overlay. */}
+      <span className="pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-center bg-[#2a241a]/75 px-3 py-2 text-center font-display text-[0.8rem] italic text-cream/95 opacity-0 backdrop-blur-sm transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-2.5 sm:text-[0.95rem]">
+        {item.caption}
+      </span>
     </button>
   )
 }

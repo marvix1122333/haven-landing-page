@@ -47,9 +47,9 @@ export const credentials: { icon: IconName; label: string; accent?: boolean }[] 
 ]
 
 export const stats = [
-  { value: '100', label: 'Years of heritage' },
-  { value: '48', label: 'Private suites' },
-  { value: '3', label: 'Michelin stars' },
+  { value: 100, label: 'Years of heritage' },
+  { value: 48, label: 'Private suites' },
+  { value: 3, label: 'Michelin stars' },
 ] as const
 
 export type Suite = {
@@ -109,6 +109,13 @@ export const suites: Suite[] = [
     features: ['140m²', 'Library', 'Lake'],
   },
 ]
+
+export const experienceIntro = {
+  eyebrow: 'The experience',
+  title: ['Beyond the', 'Ordinary'],
+  description:
+    'Four seasons of Alpine ritual — a three-star table, the thermal baths, first tracks above Cully, and celebrations that stay with you. Every day composed around the rhythm of the lake.',
+} as const
 
 export type Experience = {
   tag: string
@@ -191,6 +198,22 @@ export const testimonials: Testimonial[] = [
     name: 'Élodie Marchand',
     location: 'Geneva, Switzerland',
   },
+  {
+    tag: 'Lake View',
+    accent: 'teal',
+    quote:
+      'The lake changes colour every hour and the suite was built to watch it. We cancelled our plans and stayed on the terrace instead.',
+    name: 'Sofia Marchetti',
+    location: 'Milan, Italy',
+  },
+  {
+    tag: 'Garden Manor',
+    accent: 'gold',
+    quote:
+      'Breakfast in the garden, the fire lit before we returned, and not a single request repeated. HAVEN remembers everything so you can forget the world.',
+    name: 'Henrik & Maja Lindqvist',
+    location: 'Stockholm, Sweden',
+  },
 ]
 
 export const ratings = [
@@ -203,7 +226,6 @@ export const ratings = [
 export type GalleryItem = {
   image: string
   caption: string
-  shownCaption?: boolean
 }
 
 export const gallery: GalleryItem[] = [
@@ -211,7 +233,7 @@ export const gallery: GalleryItem[] = [
   { image: 'life-thermal', caption: 'The thermal baths in autumn' },
   { image: 'life-kitchen', caption: 'Service at the three-star kitchen' },
   { image: 'life-night-pool', caption: 'Midnight at the infinity pool' },
-  { image: 'life-lake-sunset', caption: 'Lake Geneva at golden hour', shownCaption: true },
+  { image: 'life-lake-sunset', caption: 'Lake Geneva at golden hour' },
   { image: 'life-ski', caption: 'First tracks above Cully' },
 ]
 

@@ -66,10 +66,46 @@ export function Hero() {
           alt=""
           priority
           sizes="100vw"
-          className="haven-drift h-full w-full object-cover object-[58%_center] lg:object-center"
+          className="haven-drift h-full w-full object-cover object-[58%_center] contrast-[1.05] saturate-[1.08] lg:object-center"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,10,17,0.78)_0%,rgba(4,10,17,0.42)_38%,rgba(4,10,17,0.08)_70%,rgba(4,10,17,0.35)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,10,17,0.72)_0%,rgba(4,10,17,0.18)_30%,rgba(4,10,17,0.1)_58%,rgba(4,10,17,0.82)_100%)]" />
+
+        {/* Window lights dimming in sequence and their reflections on the lake.
+            They share the image's drift so the masks stay locked to the facade. */}
+        <div className="haven-drift absolute inset-0">
+          <div
+            aria-hidden="true"
+            className="haven-window-layer haven-lights-a absolute inset-0 bg-[#02060b]"
+            style={{ maskImage: "url('/brand/windows-0.webp')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="haven-window-layer haven-lights-b absolute inset-0 bg-[#02060b]"
+            style={{ maskImage: "url('/brand/windows-1.webp')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="haven-window-layer haven-lights-c absolute inset-0 bg-[#02060b]"
+            style={{ maskImage: "url('/brand/windows-2.webp')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="haven-window-layer haven-reflection-layer haven-lights-a absolute inset-0 bg-[#01050a]"
+            style={{ maskImage: "url('/brand/reflection-0.webp')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="haven-window-layer haven-reflection-layer haven-lights-b absolute inset-0 bg-[#01050a]"
+            style={{ maskImage: "url('/brand/reflection-1.webp')" }}
+          />
+          <div
+            aria-hidden="true"
+            className="haven-window-layer haven-reflection-layer haven-lights-c absolute inset-0 bg-[#01050a]"
+            style={{ maskImage: "url('/brand/reflection-2.webp')" }}
+          />
+        </div>
+
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,10,17,0.72)_0%,rgba(4,10,17,0.4)_38%,rgba(4,10,17,0.06)_70%,rgba(4,10,17,0.3)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,10,17,0.52)_0%,rgba(4,10,17,0.1)_30%,rgba(4,10,17,0.06)_58%,rgba(4,10,17,0.74)_100%)]" />
 
         {/* A wide cloud shadow travelling across the mountains. */}
         <div className="haven-shadow absolute -inset-x-1/4 top-[-10%] h-[78%] bg-[radial-gradient(ellipse_at_50%_45%,rgba(2,6,11,0.7),rgba(2,6,11,0.24)_46%,transparent_68%)] blur-xl" />
@@ -82,7 +118,7 @@ export function Hero() {
 
       <div className="flex min-h-svh flex-col">
         <motion.div
-          className="container-site flex flex-1 flex-col justify-center pb-14 pt-[calc(var(--header-height)+3.5rem)] lg:pb-20 lg:pt-[calc(var(--header-height)+4rem)]"
+          className="container-site flex flex-1 flex-col justify-center pb-14 pt-[calc(var(--header-height)+3.5rem)] lg:pb-12 lg:pt-[calc(var(--header-height)+2.75rem)]"
           style={reduce ? undefined : { y: contentY, opacity: contentOpacity }}
         >
           <motion.div
@@ -171,28 +207,34 @@ export function Hero() {
           </span>
         </div>
 
-        {/* Amenity strip */}
+        {/* Amenity ticker */}
         <div className="relative border-t border-white/10 bg-navy-deep/72 backdrop-blur-md">
-          <div className="container-site">
-            <ul
-              tabIndex={0}
-              aria-label="Hotel amenities"
-              className="flex snap-x overflow-x-auto [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold/50 max-lg:[mask-image:linear-gradient(to_right,#000_90%,transparent)] [&::-webkit-scrollbar]:hidden"
-            >
-              {amenities.map((amenity, index) => (
-                <li
-                  key={amenity.label}
-                  className={`flex shrink-0 snap-start items-center gap-2.5 py-5 pl-5 pr-6 first:pl-0 last:pr-0 md:flex-1 md:justify-center ${
-                    index > 0 ? 'border-l border-white/10' : ''
-                  }`}
+          <div
+            className="haven-ticker overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold/60"
+            tabIndex={0}
+            aria-label="Hotel amenities — ticker"
+          >
+            <div className="haven-ticker-track flex">
+              {[0, 1].map((copy) => (
+                <ul
+                  key={copy}
+                  aria-hidden={copy === 1}
+                  className={`flex shrink-0 ${copy === 1 ? 'haven-ticker-copy' : ''}`}
                 >
-                  <Icon name={amenity.icon} className="size-[1.05rem] shrink-0 text-gold/85" />
-                  <span className="whitespace-nowrap font-display text-[1.02rem] italic text-cream/80">
-                    {amenity.label}
-                  </span>
-                </li>
+                  {amenities.map((amenity) => (
+                    <li
+                      key={`${copy}-${amenity.label}`}
+                      className="flex shrink-0 items-center gap-2.5 whitespace-nowrap border-l border-white/10 px-7 py-5 sm:px-14"
+                    >
+                      <Icon name={amenity.icon} className="size-[1.05rem] shrink-0 text-gold/85" />
+                      <span className="font-display text-[1.02rem] italic text-cream/80">
+                        {amenity.label}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       </div>

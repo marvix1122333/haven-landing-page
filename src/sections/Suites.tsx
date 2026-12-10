@@ -67,13 +67,25 @@ export function Suites() {
               delay={index * 0.06}
               className="group relative w-[min(78vw,21rem)] shrink-0 snap-start"
             >
-              <div className="overflow-hidden bg-cream-deep">
+              <div className="relative overflow-hidden bg-cream-deep">
                 <Photo
                   name={suite.image}
                   alt={`${suite.name} — ${suite.category}`}
                   sizes="(min-width: 1024px) 21rem, 78vw"
-                  className="aspect-square w-full object-cover transition-transform duration-[1.1s] ease-out group-hover:scale-[1.045]"
+                  className="aspect-square w-full object-cover transition-transform duration-[1.1s] ease-out group-hover:scale-[1.045] group-focus-within:scale-[1.045]"
                 />
+
+                {/* Colour wash slides up from the bottom on hover. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 translate-y-full bg-[linear-gradient(180deg,transparent_0%,rgba(212,178,82,0.16)_46%,rgba(212,178,82,0.42)_74%,rgba(9,20,32,0.82)_100%)] transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0"
+                />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-4 items-center justify-between gap-4 px-5 pb-5 text-cream opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <span className="text-[0.55rem] font-medium uppercase tracking-[0.2em]">
+                    Reserve this suite
+                  </span>
+                  <ArrowRightIcon className="size-3.5 text-gold" />
+                </span>
               </div>
 
               <div className="pt-6">

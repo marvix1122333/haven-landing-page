@@ -1,6 +1,6 @@
 import { journey, site } from '../data/site'
 import { ActionLink } from '../components/ui/Button'
-import { LakeMap } from '../components/ui/LakeMap'
+import { RealMap } from '../components/ui/RealMap'
 import { Reveal } from '../components/ui/Reveal'
 
 export function Location() {
@@ -53,10 +53,19 @@ export function Location() {
         </div>
 
         <div className="relative aspect-[10/9] lg:aspect-auto lg:min-h-[36rem] lg:bleed-right">
-          <LakeMap className="absolute inset-0 h-full w-full" />
-          <div className="absolute inset-y-0 left-0 hidden w-20 bg-gradient-to-r from-navy to-transparent lg:block" />
-          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-navy/80 to-transparent lg:hidden" />
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy/80 to-transparent lg:hidden" />
+          <RealMap className="absolute inset-0 h-full w-full" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] hidden w-24 bg-gradient-to-r from-navy via-navy/60 to-transparent lg:block" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-16 bg-gradient-to-b from-navy/80 to-transparent lg:hidden" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-16 bg-gradient-to-t from-navy/80 to-transparent lg:hidden" />
+
+          <div className="pointer-events-none absolute left-5 top-5 z-[2] border border-gold/30 bg-navy-deep/70 px-4 py-2.5 backdrop-blur-md sm:left-7 sm:top-7">
+            <span className="block text-[0.52rem] font-medium uppercase tracking-[0.24em] text-gold">
+              HAVEN
+            </span>
+            <span className="mt-1 block text-[0.62rem] tracking-[0.08em] text-cream/65">
+              Cully · Lavaux · 46.4886° N, 6.7535° E
+            </span>
+          </div>
         </div>
       </div>
     </section>

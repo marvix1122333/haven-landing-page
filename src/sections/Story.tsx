@@ -1,6 +1,7 @@
 import { stats } from '../data/site'
-import { Photo } from '../components/ui/Photo'
+import { Counter } from '../components/ui/Counter'
 import { Reveal } from '../components/ui/Reveal'
+import { StoryLens } from '../components/ui/StoryLens'
 
 export function Story() {
   return (
@@ -32,45 +33,41 @@ export function Story() {
 
           <Reveal delay={0.18}>
             <div className="mt-11 h-px w-full bg-line" />
-            <dl className="mt-8 grid grid-cols-3 gap-4 sm:gap-6">
-              {stats.map((stat) => (
-                <div key={stat.label}>
+          </Reveal>
+
+          <dl className="mt-8 grid grid-cols-3 gap-4 sm:gap-6">
+            {stats.map((stat, index) => (
+              <Reveal key={stat.label} delay={0.24 + index * 0.08}>
+                <div>
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
                     <span className="block font-display text-[2.15rem] leading-none text-ink">
-                      {stat.value}
+                      <Counter value={stat.value} />
                     </span>
                     <span className="mt-2.5 block text-[0.56rem] uppercase tracking-[0.19em] text-ink-muted">
                       {stat.label}
                     </span>
                   </dd>
                 </div>
-              ))}
-            </dl>
-          </Reveal>
+              </Reveal>
+            ))}
+          </dl>
         </div>
 
-        <div className="relative order-1 aspect-[4/5] sm:aspect-[5/4] lg:order-2 lg:aspect-auto lg:min-h-[36rem] lg:bleed-right">
-          <Photo
+        <Reveal
+          delay={0.1}
+          className="relative order-1 aspect-[4/5] sm:aspect-[5/4] lg:order-2 lg:aspect-auto lg:min-h-[38rem] lg:bleed-right"
+        >
+          <StoryLens
             name="story-terrace"
             alt="The terrace at dusk, with a fire pit and long dining table overlooking the forest"
-            sizes="(min-width: 1024px) 56vw, 100vw"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full"
           />
 
-          <div className="absolute bottom-5 left-5 z-10 size-32 overflow-hidden rounded-full border-[5px] border-cream bg-cream ring-1 ring-gold/45 shadow-[0_24px_50px_-24px_rgba(10,20,30,0.6)] sm:size-40 lg:-left-20 lg:top-12 lg:bottom-auto">
-            <Photo
-              name="story-lobby"
-              alt="The double-height lobby, with a sculptural staircase and warm lamplight"
-              sizes="(min-width: 1024px) 20rem, 10rem"
-              className="h-full w-full object-cover"
-            />
-          </div>
-
-          <p className="absolute bottom-6 right-6 z-10 hidden max-w-[15ch] text-right text-[0.58rem] uppercase tracking-[0.24em] text-cream/65 lg:block">
+          <p className="pointer-events-none absolute bottom-6 right-6 z-10 hidden max-w-[15ch] text-right text-[0.58rem] uppercase tracking-[0.24em] text-cream/65 lg:block">
             Lavaux · Since 1939
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

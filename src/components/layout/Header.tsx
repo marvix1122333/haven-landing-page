@@ -64,13 +64,14 @@ export function Header() {
   }
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
-        scrolled || open
-          ? 'border-b border-line-navy bg-navy-deep/92 backdrop-blur-md'
-          : 'border-b border-transparent bg-transparent'
-      }`}
-    >
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+          scrolled || open
+            ? 'border-b border-line-navy bg-navy-deep/92 backdrop-blur-md'
+            : 'border-b border-transparent bg-transparent'
+        }`}
+      >
       <div className="container-site flex h-(--header-height) items-center justify-between gap-6">
         <a
           href="#top"
@@ -139,6 +140,7 @@ export function Header() {
           </button>
         </div>
       </div>
+      </header>
 
       <AnimatePresence>
         {open ? (
@@ -148,12 +150,16 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-[60] flex flex-col bg-navy-deep lg:hidden"
+            className="fixed inset-0 z-[60] flex flex-col bg-navy-deep/90 backdrop-blur-2xl backdrop-saturate-150 lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-8%,rgba(212,178,82,0.12),transparent_62%)]"
+            />
             <div className="film-grain pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="container-site relative flex h-(--header-height) shrink-0 items-center justify-between">
               <Wordmark />
@@ -206,6 +212,6 @@ export function Header() {
           </motion.div>
         ) : null}
       </AnimatePresence>
-    </header>
+    </>
   )
 }

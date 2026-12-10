@@ -168,31 +168,95 @@
   }
 }
 
-/* Map typography scales up on small screens, where the drawing is compressed. */
-.map-label {
-  font-size: 12px;
-  letter-spacing: 2.4px;
+/* ---------------------------------------------------------------------------
+ * Leaflet map — restyled to sit inside the navy band.
+ * ------------------------------------------------------------------------- */
+.haven-map {
+  background: var(--navy-deep);
+  font-family: var(--font-sans);
 }
 
-.map-region {
-  font-size: 30px;
+.haven-map .leaflet-container {
+  background: var(--navy-deep);
 }
 
-.map-micro {
-  font-size: 9.5px;
+.haven-map .leaflet-tile-pane {
+  filter: grayscale(1) invert(1) brightness(0.88) contrast(1.1);
 }
 
-@media (max-width: 767px) {
-  .map-label {
-    font-size: 20px;
-    letter-spacing: 2px;
-  }
-
-  .map-region {
-    font-size: 40px;
-  }
-
-  .map-micro {
-    font-size: 14px;
-  }
+.haven-map .leaflet-control-zoom {
+  border: 0;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
 }
+
+.haven-map .leaflet-control-zoom a {
+  width: 2.4rem;
+  height: 2.4rem;
+  line-height: 2.4rem;
+  border: 1px solid color-mix(in srgb, var(--cream) 16%, transparent);
+  background: color-mix(in srgb, var(--navy-deep) 82%, transparent);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 400;
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.haven-map .leaflet-control-zoom a:first-child {
+  border-radius: 0;
+  border-bottom: 0;
+}
+
+.haven-map .leaflet-control-zoom a:last-child {
+  border-radius: 0;
+}
+
+.haven-map .leaflet-control-zoom a:hover,
+.haven-map .leaflet-control-zoom a:focus-visible {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy-deep);
+  outline: none;
+}
+
+.haven-map .leaflet-control-attribution {
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border-top-left-radius: 0.25rem;
+  background: color-mix(in srgb, var(--navy-deep) 76%, transparent);
+  color: color-mix(in srgb, var(--cream) 52%, transparent);
+  font-size: 0.55rem;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+}
+
+.haven-map .leaflet-control-attribution a {
+  color: color-mix(in srgb, var(--gold) 85%, var(--cream));
+}
+
+.haven-map-pin {
+  background: none;
+  border: 0;
+}
+
+.haven-map-pin svg {
+  position: relative;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+}
+
+.haven-map-pin__halo {
+  position: absolute;
+  left: 24px;
+  top: 21px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  animation: haven-pin-pulse 3.8s ease-out infinite;
+}
+
