@@ -1,0 +1,198 @@
+@import 'tailwindcss';
+@import './styles/tokens.css';
+@import './styles/animations.css';
+
+/**
+ * Map raw CSS variables to Tailwind utilities. Names must differ from the raw
+ * ones so the utilities don't self-reference.
+ */
+@theme inline {
+  /* Gold */
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+
+  /* Navy */
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-soft: var(--navy-soft);
+  --color-navy-line: var(--navy-line);
+
+  /* Cream */
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-cream-card: var(--cream-card);
+  --color-cream-line: var(--cream-line);
+
+  /* Text */
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-on-navy: var(--ink-on-navy);
+  --color-ink-on-navy-muted: var(--ink-on-navy-muted);
+
+  /* Lines */
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-line-navy: var(--line-navy);
+
+  /* Fonts */
+  --font-display: var(--font-serif);
+  --font-body: var(--font-sans);
+
+  /* Type scale */
+  --text-hero: var(--type-hero);
+  --text-hero--line-height: var(--type-hero-leading);
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-leading);
+  --text-heading: var(--type-heading);
+  --text-heading--line-height: var(--type-heading-leading);
+  --text-title: var(--type-title);
+  --text-title--line-height: var(--type-title-leading);
+  --text-eyebrow: var(--type-eyebrow);
+  --text-eyebrow--line-height: var(--type-eyebrow-leading);
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--container-width) + var(--container-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+@utility section-y {
+  padding-block: var(--space-section);
+}
+
+/* Extends a block to the right edge of the viewport, out of the container. */
+@utility bleed-right {
+  margin-right: calc(
+    (min(100vw, var(--container-width) + 2 * var(--container-gutter)) - 100vw) / 2 -
+      var(--container-gutter)
+  );
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-body);
+  font-size: var(--type-eyebrow);
+  line-height: var(--type-eyebrow-leading);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+@utility rule-gold {
+  display: block;
+  height: 1px;
+  background: color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  [id] {
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* Native form controls follow the navy card on dark surfaces. */
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  /* The native date indicator fills the field, leaving the custom calendar
+     icon as the only visible affordance. */
+  input[type='date']::-webkit-calendar-picker-indicator {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
+
+/* Map typography scales up on small screens, where the drawing is compressed. */
+.map-label {
+  font-size: 12px;
+  letter-spacing: 2.4px;
+}
+
+.map-region {
+  font-size: 30px;
+}
+
+.map-micro {
+  font-size: 9.5px;
+}
+
+@media (max-width: 767px) {
+  .map-label {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+
+  .map-region {
+    font-size: 40px;
+  }
+
+  .map-micro {
+    font-size: 14px;
+  }
+}

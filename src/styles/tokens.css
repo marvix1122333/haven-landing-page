@@ -1,0 +1,88 @@
+/**
+ * Design tokens — HAVEN
+ * ---------------------------------------------------------------------------
+ * A quiet alpine palette: deep lake navy, warm paper cream, and a muted
+ * antique gold. Sampled from the Figma design.
+ *
+ * Raw values live on :root as CSS variables; their Tailwind counterparts are
+ * registered in `src/index.css` via `@theme inline`, so each value has exactly
+ * one source of truth.
+ */
+
+:root {
+  /* --------------------------------------------------------------------- */
+  /* Colour                                                                */
+  /* --------------------------------------------------------------------- */
+
+  /* Gold — accent, italic display lines, primary buttons */
+  --gold: #d4b252;
+  --gold-deep: #b18f3e;
+  --gold-dark: #8f7330;
+  --gold-soft: #e7d3a1;
+  --gold-ink: #241c0b;
+
+  /* Navy — dark sections, footer, form card, amenity strip */
+  --navy: #0d1b2a;
+  --navy-deep: #081522;
+  --navy-soft: #16283a;
+  --navy-line: #22374b;
+
+  /* Cream — page background and alternate surfaces */
+  --cream: #f2efe6;
+  --cream-deep: #eae4d7;
+  --cream-card: #f7f4ec;
+  --cream-line: #d8d1c0;
+
+  /* Text */
+  --ink: #14212d;
+  --ink-soft: #3c4a55;
+  --ink-muted: #5d615c;
+  --ink-on-navy: #f4f0e6;
+  --ink-on-navy-muted: #a9b6c1;
+
+  /* Hairlines */
+  --line: rgb(20 33 45 / 16%);
+  --line-strong: rgb(20 33 45 / 28%);
+  --line-navy: rgb(244 240 230 / 18%);
+
+  /* Hero overlays */
+  --hero-veil: rgb(6 14 22 / 55%);
+  --hero-chip: rgb(10 18 27 / 62%);
+  --hero-chip-line: rgb(255 255 255 / 16%);
+
+  /* --------------------------------------------------------------------- */
+  /* Typography                                                            */
+  /* --------------------------------------------------------------------- */
+
+  /* Display — @fontsource/cormorant-garamond */
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, 'Times New Roman', serif;
+
+  /* Body / UI — @fontsource-variable/dm-sans */
+  --font-sans: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+
+  /* Type scale — fluid, one step per role. */
+  --type-hero: clamp(3.5rem, 10.2vw, 9.25rem);
+  --type-hero-leading: 0.84;
+  --type-display: clamp(2.9rem, 5.4vw, 4.75rem);
+  --type-display-leading: 1.02;
+  --type-heading: clamp(2.1rem, 3.8vw, 3.4rem);
+  --type-heading-leading: 1.06;
+  --type-title: clamp(1.65rem, 2.4vw, 2.35rem);
+  --type-title-leading: 1.12;
+  --type-eyebrow: 0.66rem;
+  --type-eyebrow-leading: 1.4;
+
+  /* --------------------------------------------------------------------- */
+  /* Layout                                                                */
+  /* --------------------------------------------------------------------- */
+
+  --container-width: 93rem;
+  --container-gutter: clamp(1.25rem, 7vw, 7.5rem);
+
+  /* Section rhythm — one value keeps every band on the same measure. */
+  --space-section: clamp(5rem, 8.5vw, 8.5rem);
+  --space-block: clamp(2rem, 3.5vw, 3.5rem);
+
+  --header-height: clamp(4.25rem, 6.2vw, 5.5rem);
+}
